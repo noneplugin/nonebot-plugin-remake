@@ -103,11 +103,13 @@ async def _(
                 nums.sort()
                 if nums[-1] >= 10:
                     await matcher.send("请发送正确的编号")
+                    continue
                 talents_selected = [talents[n] for n in nums]
                 if conflict := conflict_talents(talents_selected):
                     await matcher.send(
                         f"你选择的天赋“{conflict[0].name}”和“{conflict[1].name}”不能同时拥有，请重新选择"
                     )
+                    continue
                 return talents_selected
 
             elif re.fullmatch(r"[\d\s]+", resp):
